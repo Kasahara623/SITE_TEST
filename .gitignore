@@ -1,0 +1,22 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# environment variables（APIキー等はGitHubに公開しない）
+.env
+.env.production
+
+# logs
+npm-debug.log*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Astro移行前の静的HTML版（ローカル参照用・リポジトリには含めない）
+_legacy/

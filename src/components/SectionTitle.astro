@@ -1,0 +1,16 @@
+---
+// 共通セクション見出し：英語見出しの各単語の頭文字を赤くし、和文サブを添える
+// スタイル本体は global.css（.section-title）に定義（サイト全体の基調のため）
+const { en, ja } = Astro.props;
+const words = en.split(' ');
+---
+
+<h2 class="section-title">
+  {words.map((word, i) => (
+    <>
+      {i > 0 && ' '}
+      <span class="initial">{word.charAt(0)}</span>{word.slice(1)}
+    </>
+  ))}
+  <small>{ja}</small>
+</h2>

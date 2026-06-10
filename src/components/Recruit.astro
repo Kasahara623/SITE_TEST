@@ -1,0 +1,42 @@
+---
+// Recruit 採用バナー
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section class="section" id="recruit">
+  <div class="container">
+    <SectionTitle en="Recruit" ja="採用" />
+    <div class="recruit-banner">
+      <div class="recruit-inner">
+        <p class="recruit-lead">私たちと共に、新たな価値を創造しませんか。</p>
+        <p class="recruit-sub">2027年3月卒 採用エントリー受付中</p>
+        <a href="#" class="more-btn more-btn-light">採用情報を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .recruit-banner {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #1b2b46;
+    background-image:
+      linear-gradient(90deg, rgba(13,27,48,0.82), rgba(40,74,115,0.5)),
+      url('/assets/images/recruit.jpg');
+    background-size: cover, cover;
+    background-position: center, center;
+    color: #fff;
+  }
+  .recruit-inner { padding: 70px 40px; text-align: center; }
+  .recruit-lead {
+    font-family: var(--font-mincho);
+    font-size: clamp(22px, 2.6vw, 32px);
+    margin: 0 0 10px;
+  }
+  .recruit-sub { margin: 0 0 28px; opacity: 0.9; }
+
+  @media (max-width: 768px) {
+    .recruit-inner { padding: 50px 24px; }
+  }
+</style>

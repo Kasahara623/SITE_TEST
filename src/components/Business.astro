@@ -1,0 +1,86 @@
+---
+// Business 事業紹介（4カード）
+import SectionTitle from './SectionTitle.astro';
+
+const cards = [
+  {
+    title: 'IT Solution',
+    sub: 'ＩＴソリューション',
+    text: '官公庁、地方自治体、製造、流通、農協、生協、金融、医療などの業種・業態に合わせて、ERP、BCP、環境・省エネ等の幅広い分野の各種サービスをコーディネートし、独自のソリューションとしてビジネス展開しています。',
+    image: '/assets/images/biz-it.jpg',
+  },
+  {
+    title: 'System Solution',
+    sub: 'システムソリューション',
+    text: '各種ソフトウェア開発、システムインテグレーション、ネットワークソリューション・サービスを手掛け、最新技術に取り組みながら、コンサルティング、構築、運用、保守までお客様のニーズに的確に応えるソリューションを提供しています。',
+    image: '/assets/images/biz-system.jpg',
+  },
+  {
+    title: 'Technology Prodacts',
+    sub: 'テクノロジー プロダクツ',
+    text: 'ASIC設計をはじめ、半導体・コンポーネント製品、組み込み用途デバイス及びモニター、ストレージ機器の販売を展開。高度な技術開発力とマーケティング力を活かして、国内外のお客様に付加価値の高い製品・サービスを提供しています。',
+    image: '/assets/images/biz-tech.jpg',
+  },
+  {
+    title: 'Infrastructure Service',
+    sub: 'インフラサービス',
+    text: '首都圏、北関東、信越、関西地区のサービスセンターを基点に、ITインフラ設計・構築、システム監視、ヘルプデスク、BCP策定、ディザスタリカバリーなどお客様のシステム全般にわたるサポートを行っています。',
+    image: '/assets/images/biz-infra.jpg',
+  },
+];
+---
+
+<section class="section" id="business">
+  <div class="container">
+    <SectionTitle en="Business" ja="事業紹介" />
+
+    <div class="card-grid">
+      {cards.map((card) => (
+        <article class="biz-card" style={`--img: url('${card.image}')`}>
+          <div class="biz-card-body">
+            <h3 class="biz-card-title">{card.title}</h3>
+            <p class="biz-card-sub">{card.sub}</p>
+            <p class="biz-card-text">{card.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  .biz-card {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    min-height: 300px;
+    background-color: #0d1b30;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.86)), var(--img);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  .biz-card-body { padding: 34px 32px; }
+  .biz-card-title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(28px, 3vw, 40px);
+    margin: 0 0 4px;
+  }
+  .biz-card-sub {
+    font-family: var(--font-mincho);
+    letter-spacing: 2px;
+    color: var(--color-gray);
+    margin: 0 0 16px;
+  }
+  .biz-card-text { font-size: 15px; color: #333; margin: 0; }
+
+  @media (max-width: 768px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,112 @@
+/* =========================================================
+   global.css — サイト全体の基調
+   Work-04 ルール:
+   - 全体のページ基調（フォント、サイズ、色調）はこのファイルに記載
+   - ページ・コンポーネント固有のスタイルは各 .astro の <style> に記載
+     （Astro の Scoped CSS により名前衝突は自動ガードされる）
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   デザインシステム（CSS変数）
+   個別ページ・コンポーネントでは必ずこの変数を使うこと
+   --------------------------------------------------------- */
+:root {
+  /* 色調 */
+  --color-primary: #e50012;        /* ソレキア・ブランドレッド */
+  --color-primary-dark: #c1000f;
+  --color-ink: #1a1a1a;            /* 基本文字色 */
+  --color-gray: #555;
+  --color-line: #d8d8d8;
+  --color-bg-soft: #f5f5f6;
+  --color-navy: #15233b;           /* 見出し用ダークネイビー */
+  --color-accent-green: #b9d98c;   /* 3つの強みベン図 */
+  --color-accent-pink: #f2b8bf;
+  --color-accent-blue: #aed6ec;
+
+  /* フォント */
+  --font-serif: "Cormorant Garamond", "Shippori Mincho", serif;
+  --font-mincho: "Shippori Mincho", "Noto Serif JP", serif;
+  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+
+  /* レイアウト */
+  --max-width: 1200px;
+  --header-h: 84px;
+}
+
+@media (max-width: 768px) {
+  :root { --header-h: 64px; }
+}
+
+/* ---------------------------------------------------------
+   リセット・ベース
+   --------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  background: #fff;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---------------------------------------------------------
+   共通レイアウト部品
+   --------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section { padding: 84px 0; }
+.section-tight { padding: 28px 0 84px; }
+
+/* 共通セクション見出し（英語見出し＋頭文字赤＋和文サブ） */
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 0 0 40px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--color-ink);
+  display: flex;
+  align-items: baseline;
+}
+.section-title .initial { color: var(--color-primary); }
+.section-title small {
+  font-family: var(--font-mincho);
+  font-weight: 600;
+  font-size: 0.5em;
+  color: var(--color-ink);
+  margin-left: 18px;
+}
+
+/* 共通ボタン */
+.more-btn {
+  display: inline-block;
+  font-family: var(--font-mincho);
+  border: 1px solid var(--color-ink);
+  padding: 12px 46px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+.more-btn:hover { background: var(--color-ink); color: #fff; }
+.more-btn-light { border-color: #fff; color: #fff; }
+.more-btn-light:hover { background: #fff; color: var(--color-ink); }
+
+@media (max-width: 768px) {
+  .section { padding: 56px 0; }
+  .container { padding: 0 18px; }
+}

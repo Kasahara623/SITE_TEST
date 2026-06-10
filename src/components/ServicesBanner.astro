@@ -1,0 +1,47 @@
+---
+// Services & Solutions 取扱商品 バナー
+---
+
+<section class="section-tight" id="products">
+  <div class="container">
+    <a href="#" class="ss-banner">
+      <span class="ss-banner-en">Services &amp; Solutions</span>
+      <span class="ss-banner-jp">取扱商品</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .ss-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    min-height: 150px;
+    border-radius: 80px;
+    color: #fff;
+    text-align: center;
+    background-color: #2a3a55;
+    background-image:
+      linear-gradient(90deg, rgba(15,27,48,0.72), rgba(20,35,60,0.5), rgba(15,27,48,0.72)),
+      url('/assets/images/services.jpg');
+    background-size: cover, cover;
+    background-position: center, center;
+    transition: filter 0.25s, transform 0.25s;
+  }
+  .ss-banner:hover { filter: brightness(1.12); transform: translateY(-2px); }
+  .ss-banner-en {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3.4vw, 44px);
+    font-weight: 600;
+  }
+  .ss-banner-jp {
+    font-family: var(--font-mincho);
+    font-size: clamp(22px, 2.6vw, 34px);
+  }
+
+  @media (max-width: 768px) {
+    .ss-banner { border-radius: 24px; gap: 6px; padding: 26px 20px; min-height: 0; }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+// トップページ（ホーム）
+// Figmaドラフト「solekia_index_β / ホーム」に基づく
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Philosophy from '../components/Philosophy.astro';
+import Business from '../components/Business.astro';
+import ServicesBanner from '../components/ServicesBanner.astro';
+import LinkCardSection from '../components/LinkCardSection.astro';
+import News from '../components/News.astro';
+import Recruit from '../components/Recruit.astro';
+
+const companyCards = [
+  { label: '会社概要', image: '/assets/images/company-about.jpg', href: '#' },
+  { label: '沿革', image: '/assets/images/company-history.jpg', href: '#' },
+  { label: '役員・組織図', image: '/assets/images/company-officers.jpg', href: '#' },
+  { label: 'CSR', image: '/assets/images/company-csr.jpg', href: '#' },
+];
+
+const irCards = [
+  { label: 'ご挨拶', image: '/assets/images/ir-greeting.jpg', href: '#' },
+  { label: 'データ集', image: '/assets/images/ir-data.jpg', href: '#' },
+  { label: 'ライブラリー', image: '/assets/images/ir-library.jpg', href: '#' },
+  { label: 'Q&A', image: '/assets/images/ir-faq.jpg', href: '#' },
+];
+---
+
+<BaseLayout>
+  <Hero />
+  <Philosophy />
+  <Business />
+  <ServicesBanner />
+  <LinkCardSection id="company" en="Company" ja="会社案内" cards={companyCards} />
+  <LinkCardSection id="ir" en="Investor Relations" ja="投資家向け広報" cards={irCards} />
+  <News />
+  <Recruit />
+</BaseLayout>

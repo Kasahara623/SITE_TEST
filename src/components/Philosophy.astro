@@ -1,0 +1,117 @@
+---
+// 理念：お客様起点＋ソレキア3つの強み（ベン図）
+const strengths = [
+  { en: 'Innovative Technology', ja: '先験的な技術力', desc: 'ソレキアは最新技術をご提供します' },
+  { en: 'Friendly Service', ja: '顧客第一主義', desc: 'ソレキアは常にお客様と共に考えます' },
+  { en: 'Originality & Confidence', ja: '創造力 & 信頼性', desc: 'ソレキアはお客様との信頼を大切にします' },
+];
+---
+
+<section class="philosophy">
+  <div class="container philosophy-grid">
+    <div class="philosophy-text">
+      <h2 class="lead">いつまでも「お客様起点」であり続けること</h2>
+      <p class="lead-body">
+        ビジネスを支える中心には必ず人がいます。<br />
+        人と人との相互作用によって新たに生まれるビジネスチャンスを、<br />
+        わたしたちだけでなくお客様とともに考えます。
+      </p>
+
+      <h3 class="strength-title">連携力から生まれる「ソレキア 3つの強み」</h3>
+      <dl class="strength-list">
+        {strengths.map((s) => (
+          <div class="strength-row">
+            <dt>{s.en}</dt>
+            <dd class="strength-jp">{s.ja}</dd>
+            <dd class="strength-desc">{s.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="venn" aria-hidden="true">
+      <span class="venn-circle venn-green"><span>Innovative<br />Technology</span></span>
+      <span class="venn-circle venn-pink"><span>Friendly<br />Service</span></span>
+      <span class="venn-circle venn-blue"><span>Originality<br />&amp;<br />Confidence</span></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .philosophy { padding: 70px 0 30px; }
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .lead {
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: clamp(22px, 2.4vw, 30px);
+    margin: 0 0 18px;
+  }
+  .lead-body { color: var(--color-gray); margin: 0 0 40px; }
+
+  .strength-title {
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: clamp(20px, 2.2vw, 26px);
+    margin: 0 0 18px;
+  }
+  .strength-list { display: flex; flex-direction: column; gap: 8px; }
+  .strength-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) auto 1.4fr;
+    gap: 12px 24px;
+    align-items: baseline;
+  }
+  .strength-row dt {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .strength-row dd { margin: 0; }
+  .strength-jp { white-space: nowrap; }
+  .strength-desc { color: var(--color-gray); }
+
+  /* 3つの強みベン図 */
+  .venn {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 0.86;
+    margin: 0 auto;
+  }
+  .venn-circle {
+    position: absolute;
+    width: 56%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: clamp(14px, 1.5vw, 19px);
+    line-height: 1.2;
+    color: #2a2a2a;
+    mix-blend-mode: multiply;
+  }
+  .venn-green { background: var(--color-accent-green); top: 0; left: 50%; transform: translateX(-50%); }
+  .venn-pink  { background: var(--color-accent-pink);  bottom: 0; left: 4%; }
+  .venn-blue  { background: var(--color-accent-blue);  bottom: 0; right: 4%; }
+
+  @media (max-width: 980px) {
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .venn { margin-top: 30px; max-width: 360px; }
+  }
+  @media (max-width: 768px) {
+    .strength-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--color-line);
+    }
+    .strength-jp { white-space: normal; }
+  }
+</style>

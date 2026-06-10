@@ -1,0 +1,217 @@
+---
+// サイトヘッダー（グローバルナビ＋モバイルスライドインメニュー）
+const navItems = [
+  { href: '#business', label: 'Business' },
+  { href: '#products', label: 'Products' },
+  { href: '#company', label: 'Company' },
+  { href: '#recruit', label: 'Recruit' },
+  { href: '#ir', label: 'IR' },
+  { href: '#news', label: 'News' },
+];
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="solekia ホーム">
+      <span class="logo-text">solekia</span>
+    </a>
+
+    <nav class="gnav" id="gnav" aria-label="グローバルナビゲーション">
+      <ul class="gnav-list">
+        {navItems.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+        <li><a href="#contact" class="nav-contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      aria-controls="gnav"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-overlay" id="navOverlay"></div>
+</header>
+
+<script>
+  // モバイルメニューの開閉とヘッダーのスクロール影
+  const header = document.getElementById('siteHeader');
+  const toggle = document.getElementById('navToggle');
+  const gnav = document.getElementById('gnav');
+  const overlay = document.getElementById('navOverlay');
+
+  function openMenu() {
+    gnav.classList.add('open');
+    toggle.classList.add('open');
+    overlay.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    gnav.classList.remove('open');
+    toggle.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'メニューを開く');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', () => {
+    gnav.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  overlay.addEventListener('click', closeMenu);
+
+  gnav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMenu();
+  });
+
+  function onScroll() {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+  }
+  .site-header.scrolled { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08); }
+
+  .header-inner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-text {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    color: var(--color-primary);
+  }
+
+  .gnav-list { display: flex; align-items: center; gap: 30px; }
+  .gnav-list a {
+    font-family: var(--font-mincho);
+    font-size: 17px;
+    color: var(--color-ink);
+    transition: color 0.2s;
+  }
+  .gnav-list a:hover { color: var(--color-primary); }
+
+  .nav-contact {
+    background: var(--color-primary);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-family: var(--font-mincho);
+  }
+  .nav-contact:hover { background: var(--color-primary-dark); }
+
+  /* Hamburger */
+  .nav-toggle {
+    display: none;
+    width: 44px; height: 44px;
+    border: 0; background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 26px; height: 2px;
+    margin: 0 auto;
+    background: var(--color-ink);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .nav-overlay { display: none; }
+
+  /* ---- モバイル：スライドインメニュー ---- */
+  @media (max-width: 768px) {
+    .header-inner { padding: 0 18px; }
+    .logo-text { font-size: 24px; }
+
+    .nav-toggle { display: flex; z-index: 1100; }
+
+    .gnav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: auto;
+      height: 100vh;
+      height: 100dvh;
+      width: min(78vw, 320px);
+      background: #fff;
+      transform: translateX(100%);
+      transition: transform 0.32s ease;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+      padding: calc(var(--header-h) + 24px) 28px 40px;
+      z-index: 1050;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gnav.open { transform: translateX(0); }
+
+    .gnav-list { flex-direction: column; align-items: stretch; gap: 4px; }
+    .gnav-list a {
+      display: block;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--color-line);
+      font-size: 18px;
+    }
+    .nav-contact {
+      text-align: center;
+      margin-top: 18px;
+      border-bottom: 0 !important;
+    }
+
+    /* 背景タップで閉じるための透明レイヤー（暗転なし） */
+    .nav-overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s;
+      z-index: 1040;
+    }
+    .nav-overlay.open { opacity: 1; visibility: visible; }
+  }
+</style>

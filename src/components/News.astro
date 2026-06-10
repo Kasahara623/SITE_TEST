@@ -1,0 +1,84 @@
+---
+// News ニュース
+// microCMS が設定されていれば「news」エンドポイントから取得し、
+// 未設定（ローカル初期状態など）では静的フォールバックを表示する。
+import SectionTitle from './SectionTitle.astro';
+import { microcms } from '../lib/microcms.js';
+
+const fallback = [
+  { date: '2026.05.26', cat: 'Webセミナー', title: '有事の備えと最新ソリューション サプライチェーン防衛と「侵入される前提」のセキュリティ対策', href: '#' },
+  { date: '2026.05.22', cat: '人事', title: '役員の異動に関するお知らせ', href: '#' },
+  { date: '2026.05.08', cat: '決算', title: '2026年3月期決算短信［日本基準］（連結）', href: '#' },
+  { date: '2026.04.21', cat: 'Webセミナー', title: 'サプライチェーン攻撃の脅威から企業を守る セキュリティ対策評価制度への対応とSOPHOSが実現する最新防御策', href: '#' },
+];
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+}
+
+let items = fallback;
+if (microcms) {
+  try {
+    const data = await microcms.get({ endpoint: 'news', queries: { limit: 5 } });
+    items = data.contents.map((c) => ({
+      date: formatDate(c.publishedAt ?? c.createdAt),
+      cat: c.category?.name ?? 'お知らせ',
+      title: c.title,
+      href: `#`,
+    }));
+  } catch {
+    // 取得失敗時は静的フォールバックのまま表示
+  }
+}
+---
+
+<section class="section" id="news">
+  <div class="container">
+    <SectionTitle en="News" ja="ニュース" />
+    <ul class="news-list">
+      {items.map((item) => (
+        <li class="news-item">
+          <span class="news-date">{item.date}</span>
+          <span class="news-cat">{item.cat}</span>
+          <a href={item.href} class="news-text">{item.title}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="more-wrap"><a href="#" class="more-btn">News 一覧へ</a></div>
+  </div>
+</section>
+
+<style>
+  .news-list { border-top: 1px solid var(--color-line); }
+  .news-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 4px;
+    border-bottom: 1px solid var(--color-line);
+    flex-wrap: wrap;
+  }
+  .news-date {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    color: var(--color-gray);
+    min-width: 96px;
+  }
+  .news-cat {
+    font-size: 13px;
+    background: var(--color-ink);
+    color: #fff;
+    padding: 2px 14px;
+    border-radius: 999px;
+  }
+  .news-text { flex: 1; min-width: 200px; transition: color 0.2s; }
+  .news-text:hover { color: var(--color-primary); }
+
+  .more-wrap { text-align: center; margin-top: 40px; }
+
+  @media (max-width: 480px) {
+    .news-date { min-width: auto; }
+  }
+</style>
